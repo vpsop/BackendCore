@@ -8,25 +8,17 @@ import { userRegisterSchema } from '../schemas/UserSchema';
 type CreateUserDto = z.infer<typeof userRegisterSchema>;
 
 export const createUserController = async (req: Request<{}, {}, CreateUserDto>, res: Response, next: NextFunction) => {
-    try {
-        const user = await createUser(req.body);
-        return res.status(201).json({
-            success: true,
-            data: user,
-        });
-    } catch (err) {
-        next(err);
-    }
+    const user = await createUser(req.body);
+    return res.status(201).json({
+        success: true,
+        data: user,
+    });
 };
 
 export const getUsersController = async (_req: Request, res: Response, next: NextFunction) => {
-    try {
-        const users = await getUsers();
-        return res.json({
-            success: true,
-            data: users,
-        });
-    } catch (err) {
-        next(err);
-    }
+    const users = await getUsers();
+    return res.json({
+        success: true,
+        data: users,
+    });
 };
