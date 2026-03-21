@@ -8,12 +8,15 @@ import { requestLogger } from './middlewares/RequestLogger';
 
 const app: Express = express();
 
-// Security Middlewares
-
 /**
  * Helmet adds security HTTPS Headers
  */
 app.use(helmet());
+
+/**
+ * 
+ */
+app.disable('x-powered-by');
 
 /**
  * CORS Setup
