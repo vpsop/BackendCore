@@ -2,7 +2,7 @@ import type { Request, Response, NextFunction } from 'express';
 import { logger } from '../utils/Logger';
 
 export const errorHandler = (err: any, req: Request, res: Response, next: NextFunction) => {
-    const requestId = (req as any).requestId;
+    const requestId = req.context.requestId;
 
     logger.error('Unhandled Error', {
         requestId,
