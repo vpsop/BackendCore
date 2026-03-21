@@ -5,13 +5,5 @@ import { logger } from '../utils/Logger';
 
 dotenv.config();
 
-const parsed = envSchema.safeParse(process.env);
-
-if (!parsed.success) {
-    logger.error('Invalid Env file. Cross check with Env Schema', {
-        erros: parsed.error
-    });
-    process.exit(1);
-}
-
-export const ENV = parsed.data;
+const parsed = envSchema.parse(process.env);
+export const ENV = parsed;
