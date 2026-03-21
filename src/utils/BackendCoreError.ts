@@ -1,4 +1,4 @@
-export class BackendCoreError extends Error {
+export class EasyAuthError extends Error {
     statusCode: number;
     isOperational: boolean;
 
