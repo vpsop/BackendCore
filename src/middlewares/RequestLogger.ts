@@ -5,8 +5,7 @@ import { logger } from '../utils/Logger';
 export const requestLogger = (req: Request, res: Response, next: NextFunction) => {
     const requestId = randomUUID();
 
-    // TODO: Fix this any type
-    (req as any).requestId = requestId;
+    req.context.requestId = requestId;
 
     const start = Date.now();
 
