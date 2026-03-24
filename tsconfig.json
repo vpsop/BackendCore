@@ -1,5 +1,6 @@
 {
     "compilerOptions": {
+        "baseUrl": ".",
         "target": "ES2022",
         "module": "CommonJS",
         "outDir": "./dist",
@@ -8,7 +9,15 @@
         "esModuleInterop": true,
         "skipLibCheck": true,
         "forceConsistentCasingInFileNames": true,
-        "resolveJsonModule": true
+        "resolveJsonModule": true,
+        "paths": {
+            "@/*": [
+                "src/*"
+            ],
+            "@auth/*": [
+                "src/modules/auth/*"
+            ]
+        }
     },
     "include": [
         "src/**/*"
