@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: easyauth-postgres-dev
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: easyauth-db
+      POSTGRES_USER: easyauth-user
+      POSTGRES_PASSWORD: easyauth-pass
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d
+
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U easyauth-user -d easyauth-db" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - backend
+
+volumes:
+  postgres_data:
+
+
+networks:
+  backend:
