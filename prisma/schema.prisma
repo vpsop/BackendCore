@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum CredentialType {
+  PASSWORD
+  GOOGLE
+  GITHUB
+}
+
+model Project {
+  id               String   @id @default(uuid())
+  name             String
+  clientId         String   @unique
+  clientSecretHash String
+  createdAt        DateTime @default(now())
+
+  users  User[]
+  groups Group[]
+}
+
+model User {
+  id            String   @id @default(uuid())
+  projectId     String
+  email         String
+  emailVerified Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  credentials Credential[]
+  sessions    Session[]
+  userGroups  UserGroup[]
+
+  @@unique([projectId, email])
+  @@index([projectId, email])
+}
+
+model Credential {
+  id           String         @id @default(uuid())
+  userId       String
+  type         CredentialType
+  identifier   String
+  passwordHash String?
+  createdAt    DateTime       @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([identifier])
+}
+
+model Session {
+  id               String    @id @default(uuid())
+  userId           String
+  refreshTokenHash String
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  ipAddress        String?
+  userAgent        String?
+  createdAt        DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([refreshTokenHash])
+}
+
+model Group {
+  id        String   @id @default(uuid())
+  projectId String
+  name      String
+  createdAt DateTime @default(now())
+
+  project    Project     @relation(fields: [projectId], references: [id])
+  userGroups UserGroup[]
+}
+
+model UserGroup {
+  userId  String
+  groupId String
+
+  user  User  @relation(fields: [userId], references: [id])
+  group Group @relation(fields: [groupId], references: [id])
+
+  @@id([userId, groupId])
+}
